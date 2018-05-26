@@ -60,3 +60,6 @@ public class SimpleLogicImple extends IBatisDao implements SimpleLogic{
 ## @QueryLimited と @Transaction の差
 Dap の実行は必ずどちらかのアノテーションを実装メソッドに付与しなければなりません。
 読込みしか実行しないメソッドでは、**@QueryLimited** を付与して、ＤＢの書込み操作が行われるメソッドでは、**@Transaction** を付けることで、AOPで内部でコミットorロールバックが実行されます。
+
+---
+#### [JSR310対応](JSR310handler)
