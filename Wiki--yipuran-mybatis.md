@@ -1,1 +1,62 @@
-Welcome to the yipuran-mybatis wiki!
+## 構成
+IBatisDao を継承したクラスを IBatisModuleで準備するGoole guice Injectorで生成することで、ＤＢとの接続を約束し、mybatis の SQLSession をIBatisDaoから提供されるラッパーメソッドを使用しアノテーションによるトランザクション管理をします。
+## IBatisModule
+IBatisModule は **com.google.inject.AbstractModule** を継承した mybatis の Configuration.xml を読む込むように定義してあるので Google guice の Injector を生成して IBatisDao を継承したクラスを生成する基にします。
+```Java
+Injector injector  = Guice.createInjector(new IBatisModule());
+```
+Wicket Webアプリケーションで利用する場合は、WebApplicationクラスのinit()の中で
+```Java
+getComponentInstantiationListeners().add(
+   new GuiceComponentInjector(this, new IBatisModule() );
+```
+を実行します。
+## IBatisDao 継承
+**サンプルの interface**
+```Java
+public interface SimpleLogic{
+    public List<User> getUsers(int age);
+}
+```
+**SQLMapper サンプル**
+```Java
+public interface UserMapper{
+    @Select("SELECT * FROM users WHERE age > #{value}")
+    public List<User> getUsers(int age);
+}
+```
+**Daoサンプル**
+```Java
+public class SimpleLogicImple extends IBatisDao implements SimpleLogic{
+   @QueryLimited
+   @Override
+   public List<User> getUsers(int age){
+      getMapper(UserMapper.class).getUsers(age);
+   }
+}
+```
+**mybatis のSQLMap XML使用の場合**
+IBatisDao の getMapper ではなく、IBatisDao の getSqlSession() を使用して **IBatisDao が提供する bindId メソッド**で、SQLMap XML で宣言するＩＤと結びつきを行います。
+```XML
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+ "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.sample.UserMapper">
+<select id="getUsersByAge" parameterType="int" resultType="org.sample.User">
+SELECT * FROM users WHERE age > #{value}
+</selec>
+</mapper>
+```
+SQLMap XMLの id="getUsersByAge" を使用する場合
+```Java
+public class SimpleLogicImple extends IBatisDao implements SimpleLogic{
+   @QueryLimited
+   @Override
+   public List<User> getUsers(int age){
+      return getSqlSession().selectList(bindId(UserMapper.class, "getUsersByAge"), age);
+   }
+}
+```
+## @QueryLimited と @Transaction の差
+Dap の実行は必ずどちらかのアノテーションを実装メソッドに付与しなければなりません。
+読込みしか実行しないメソッドでは、**@QueryLimited** を付与して、ＤＢの書込み操作が行われるメソッドでは、**@Transaction** を付けることで、AOPで内部でコミットorロールバックが実行されます。
