@@ -63,4 +63,5 @@ Dap の実行は必ずどちらかのアノテーションを実装メソッド�
 
 ---
 #### [JSR310対応](JSR310handler)
+#### [プロシジャ呼出し](procedure)
 # [Array TypeHandler](arraytypehandler)
