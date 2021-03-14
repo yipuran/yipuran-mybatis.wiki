@@ -66,6 +66,7 @@ IBatisDao継承のメソッド実装は必ずどちらかのアノテーショ�
 読込みしか実行しないメソッドでは、**@QueryLimited** を付与して、ＤＢの書込み操作が行われるメソッドでは、**@Transaction** を付けることで、AOPで内部でコミットorロールバックが実行されます。
 
 ---
+## [enumタイプハンドラ](enumtypehandler)
 ## [JSR310対応](JSR310handler)
 ## [プロシジャ呼出し](procedure)
 ## [Array TypeHandler](arraytypehandler)
