@@ -14,7 +14,7 @@ null を返すようにした場合、jackson の ObjectMapper で registerModul
 **この為、yipuran-mybatis は、Version 4.7 より、jackson-databind 2.12.4 以上を依存ライブラリとして迎えることになった。**
 
 
-###　例）日付時刻があるJSON のマッピング
+## 例）日付時刻があるJSON のマッピング
 
 サンプル説明として、以下のJSONをDBの列の値として持つ場合に、対応するオブジェクト内のLocalDate、LocalDateTime がマッピングされるようにタイプハンドラを用意する場合を示す。
 
