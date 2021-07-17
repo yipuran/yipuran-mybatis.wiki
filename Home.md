@@ -67,6 +67,7 @@ IBatisDao継承のメソッド実装は必ずどちらかのアノテーショ�
 
 ---
 ## [enumタイプハンドラ](enumtypehandler)
+## [JSONタイプハンドラ](jsontypehandler)
 ## [JSR310対応](JSR310handler)
 ## [プロシジャ呼出し](procedure)
 ## [Array TypeHandler](arraytypehandler)
