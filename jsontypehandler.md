@@ -17,7 +17,7 @@ null を返すようにした場合、jackson の ObjectMapper で registerModul
 ```json
 {
   "birthday" : "2021-03-10",
-  "ontime" : "2021-07-15 21:07:34"
+  "ontime" : "2021-07-15 21:07:34.067"
 }
 ```
 Java target class
