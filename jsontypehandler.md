@@ -59,14 +59,17 @@ public class JsonTypeHandler<T> extends AbstractJsonTypeHandler<T> {
   public SimpleModule getModule(){
      JavaTimeModule jtm = new JavaTimeModule();
      jtm
-     .addSerializer(LocalDateSerializer.INSTANCE)
+     .addSerializer(new LocalDateSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
      .addSerializer(new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS")))
-     .addDeserializer(LocalDate.class, LocalDateDeserializer.INSTANCE)
+     .addDeserializer(LocalDate.class, new LocalDateDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
      .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS")))
      return jtm;
   }
 }
 ```
+.addSerializer(LocalDateSerializer.INSTANCE) を指定すると、[yyyy, MM. dd] になる。
+
+
 Configuration
 ```xml
 <typeHandlers>
