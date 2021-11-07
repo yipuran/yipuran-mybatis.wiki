@@ -2,7 +2,7 @@
 IBatisDao を継承したクラスを IBatisModuleで準備するGoole guice Injectorで生成することで、ＤＢとの接続を約束し、mybatis の SQLSession をIBatisDaoから提供されるラッパーメソッドを使用しアノテーションによるトランザクション管理をします。
 
 ## JavaDoc
-[yipuran-mybatis-doc.zip](https://github.com/yipuran/yipuran-mybatis/files/6834281/yipuran-mybatis-doc.zip)
+[yipuran-mybatis-doc.zip](https://github.com/yipuran/yipuran-mybatis/files/7491659/yipuran-mybatis-doc.zip)
 
 ## IBatisModule
 IBatisModule は **com.google.inject.AbstractModule** を継承した mybatis の Configuration.xml を読む込むように定義してあるので Google guice の Injector を生成して IBatisDao を継承したクラスを生成する基にします。
