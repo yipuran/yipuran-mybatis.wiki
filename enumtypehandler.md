@@ -32,3 +32,22 @@ EnumBase 実装 enum のタイプハンドラとして指定する。
   <typeHandler handler="org.yipuran.mybatis.types.EnumValueTypeHandler" javaType="org.sample.data.Color"/>
 </typeHandlers>
 ```
+
+## 継承によるハンドラの使用
+enum を指定した EnumValueTypeHandler を継承したクラスを用意
+```java
+package sample.types;
+
+public class ColorEnumTypeHandler extends EnumValueTypeHandler&lt;Color&gt;{
+  public ColorEnumTypeHandler() {
+    super(Color.class);
+  }
+}
+```
+config.xml で、
+```xml
+<typeHandlers>
+  <package name="sample.types"/>
+</typeHandlers>
+```
+として使用する
