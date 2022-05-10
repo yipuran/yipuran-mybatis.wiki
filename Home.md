@@ -26,7 +26,7 @@ mybatis-config.xml で、任意のプロパティキー置換を実行できる�
 
  例） mybatis-config.xml
      property name="username" value="${USERNAME}
-     の時、 "USERNAME" をセットした Properties をgetProperty() で返却する,
+     の時、 "USERNAME" をセットした Properties をgetConfigProperty() で返却する,
 
 ## IBatisDao 継承
 **サンプルの interface**
