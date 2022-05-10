@@ -20,7 +20,7 @@ getComponentInstantiationListeners().add(
 mybatis-guice 使用では、リソースに mybatis-config.xml を用意して、IBatisModule の代わりに JBatisModule継承を使用する。
 mybatis-config.xml で、任意のプロパティキー置換を実行できるように、
 ```Java
- 　　public abstract Properties getProperty();
+ 　　public abstract Properties getConfigProperty();
 ```
 の実装で返す。
 
