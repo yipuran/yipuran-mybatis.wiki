@@ -16,13 +16,6 @@ getComponentInstantiationListeners().add(
 ```
 を実行します。
 
-## DataBaseModule
-mybatis-guice を version 4.11 から採用
-mybatis-config.xml　をリソースに配置してmybatis-guiceを使用する場合は、
-IBatisModule　の代わりに、DataBaseModuleを使用する。
-```Java
-Injector injector  = Guice.createInjector(new DataBaseModule());
-```
 
 ## IBatisDao 継承
 **サンプルの interface**
